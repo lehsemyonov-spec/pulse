@@ -25,7 +25,13 @@ export class Scene {
   readonly composer: EffectComposer;
   readonly bloom: UnrealBloomPass;
   readonly post: ShaderPass;
-  readonly stats = { fps: 0 };
+  /** Для панели D: кадры, видеокарта, которую реально использует браузер, текущее качество */
+  readonly stats = { fps: 0, gpu: '—', quality: 'высокое', dpr: 1 };
+  /** Браузер рисует без видеокарты (программно) — сразу облегчённый режим */
+  softwareGpu = false;
+  /** Вызывается, когда даже облегчённый режим не тянет — main уменьшает число точек */
+  onLowPower: (() => void) | null = null;
+  private lowPowerSent = false;
   /** Момент старта часов (performance.now) — от него считается ритм удара */
   startedAt = 0;
   onStart: ((startedAt: number) => void) | null = null;
@@ -46,6 +52,16 @@ export class Scene {
   constructor(canvas: HTMLCanvasElement) {
     this.canvasEl = canvas;
     this.renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+    // Какая видеокарта на самом деле рисует сайт: на ноутбуках с двумя картами браузер
+    // часто берёт встроенную, а без аппаратного ускорения — рисует процессором
+    try {
+      const gl = this.renderer.getContext();
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      this.stats.gpu = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    } catch {
+      /* имя недоступно — не важно */
+    }
+    this.softwareGpu = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(this.stats.gpu);
     this.scene.background = new Color(BG);
 
     this.camera = new PerspectiveCamera(FOV, 1, 0.1, 100);
@@ -125,6 +141,7 @@ export class Scene {
     this.width = w;
     this.height = h;
     this.pixelRatio = dpr;
+    this.stats.dpr = dpr;
 
     this.renderer.setPixelRatio(this.pixelRatio);
     this.renderer.setSize(this.width, this.height, false);
@@ -177,9 +194,33 @@ export class Scene {
       this.slowWindows = 0;
       return;
     }
-    if (++this.slowWindows < 2 || this.pixelRatio <= 1) return;
+    if (++this.slowWindows < 2) return;
     this.slowWindows = 0;
-    this.dprCap = Math.max(1, this.pixelRatio - 0.25);
+    // 1) чёткость ниже на ступень, до 1
+    if (this.pixelRatio > 1) {
+      this.dprCap = Math.max(1, this.pixelRatio - 0.25);
+      this.resize();
+      return;
+    }
+    if (this.stats.fps >= 30) return;
+    // 2) свечение выключается
+    if (this.bloom.enabled) {
+      this.setLight();
+      return;
+    }
+    // 3) меньше точек (один раз)
+    if (!this.lowPowerSent) {
+      this.lowPowerSent = true;
+      this.stats.quality = 'минимальное';
+      this.onLowPower?.();
+    }
+  }
+
+  /** Облегчённый режим: без свечения, чёткость 1. Сразу — если браузер рисует без видеокарты. */
+  setLight(): void {
+    this.bloom.enabled = false;
+    this.dprCap = 1;
+    this.stats.quality = 'облегчённое';
     this.resize();
   }
 

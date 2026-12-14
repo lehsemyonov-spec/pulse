@@ -10,6 +10,9 @@ export function initDebug(scene: Scene, particles: Particles, goTo: (screen: num
   const rebuildAll = () => void particles.buildAll(count());
   const rebuildHeart = () => void particles.rebuild(['heart']);
   gui.add(scene.stats, 'fps').name('fps').listen().disable();
+  gui.add(scene.stats, 'gpu').name('видеокарта').disable();
+  gui.add(scene.stats, 'quality').name('качество').listen().disable();
+  gui.add(scene.stats, 'dpr').name('чёткость').listen().disable();
   const st = particles.state;
   gui.add(st, 'p').name('скролл, экраны').listen().disable();
   gui.add(st, 'progress').name('прогресс перехода').listen().disable();

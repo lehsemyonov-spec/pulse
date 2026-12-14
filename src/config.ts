@@ -7,6 +7,8 @@ export const config = {
   particles: {
     countDesktop: 20000,
     countMobile: 8000,
+    /** Слабое железо или отрисовка без видеокарты */
+    countLow: 7000,
     /** Размер точки, px при pixel ratio 1 на дистанции камеры */
     size: 2.6,
     /** Общая яркость точек */

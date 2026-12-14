@@ -46,7 +46,11 @@ function measureAnchors(): Partial<Record<ShapeName, Anchor>> {
 }
 
 const isMobile = () => window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-const particleCount = () => (isMobile() ? config.particles.countMobile : config.particles.countDesktop);
+// ?quality=low — принудительно облегчённый режим (например, для записи на слабом компьютере)
+const forceLow = new URLSearchParams(location.search).get('quality') === 'low';
+let lowPower = forceLow;
+const particleCount = () =>
+  lowPower ? config.particles.countLow : isMobile() ? config.particles.countMobile : config.particles.countDesktop;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
@@ -80,9 +84,19 @@ async function boot(): Promise<void> {
   const canvas = document.getElementById('gl') as HTMLCanvasElement;
   const scene = new Scene(canvas);
   scene.reducedMotion = reduced;
+  // браузер рисует без видеокарты (или попросили ?quality=low) — сразу облегчённый режим
+  if (scene.softwareGpu || forceLow) {
+    lowPower = true;
+    scene.setLight();
+  }
   scene.onStart = (t) => syncBeat(t);
 
   const particles = new Particles(particleCount());
+  // даже облегчённый режим не тянет — уменьшаем число точек (один раз)
+  scene.onLowPower = () => {
+    lowPower = true;
+    void particles.buildAll(particleCount());
+  };
   particles.onTouch = () => counters.start();
   scene.setParticles(particles);
   particles.setAnchors(measureAnchors());
@@ -139,7 +153,7 @@ async function boot(): Promise<void> {
   });
 
   // Для автоматических скриншотов в dev: мгновенный переход к позиции
-  if (import.meta.env.DEV) Object.assign(window, { __pulse: { particles, lenis: scroll.lenis } });
+  if (import.meta.env.DEV) Object.assign(window, { __pulse: { particles, scene, lenis: scroll.lenis } });
 
   // Панель параметров: ?debug в адресе или клавиша D (в окне чата адрес не поменять)
   let debugLoaded = false;
