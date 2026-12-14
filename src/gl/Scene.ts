@@ -54,6 +54,9 @@ export class Scene {
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloom = new UnrealBloomPass(new Vector2(1, 1), config.bloom.strength, config.bloom.radius, config.bloom.threshold);
+    // свечение и так размытое — считаем его в половинном разрешении (в 4 раза меньше работы)
+    const bloomSetSize = this.bloom.setSize.bind(this.bloom);
+    this.bloom.setSize = (w: number, h: number) => bloomSetSize(Math.max(1, Math.round(w / 2)), Math.max(1, Math.round(h / 2)));
     this.composer.addPass(this.bloom);
     this.composer.addPass(new OutputPass());
 
@@ -180,7 +183,12 @@ export class Scene {
     this.resize();
   }
 
+  private lastFrame = 0;
+
   private tick = (timestamp: number): void => {
+    // не больше ~60 кадров: на мониторах 120–144 Гц иначе работы в 2–2,4 раза больше без видимой пользы
+    if (timestamp - this.lastFrame < 1000 / 61) return;
+    this.lastFrame = timestamp;
     this.timer.update(timestamp);
     const delta = Math.min(this.timer.getDelta(), 1 / 20);
     const time = this.timer.getElapsed();

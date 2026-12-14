@@ -81,10 +81,13 @@ void main() {
   vec3 to = aTo;
   from.x += sign(from.x) * uGapFrom;
   to.x += sign(to.x) * uGapTo;
-  // Руки соединяются: точки перетекают из протянутых рук в рукопожатие
+  // Производительность: шум дорогой (20 000 точек × каждый кадр), поэтому каждый шум считается,
+  // только когда его эффект виден. Условия по uniform — одинаковы для всех точек, ветвление дешёвое.
+
   // Руки сливаются в сердце: точки идут волной (своя задержка у каждой), прогресс — от прокрутки
   float claspT = max(uClaspFrom, uClaspTo);
-  float claspLp = clamp(claspT * 1.6 - mix(aDelay, snoise(aAlt * 0.6) * 0.5 + 0.5, 0.5) * 0.6, 0.0, 1.0);
+  float claspNoise = claspT > 0.0 && claspT < 1.0 ? snoise(aAlt * 0.6) * 0.5 + 0.5 : aDelay;
+  float claspLp = clamp(claspT * 1.6 - mix(aDelay, claspNoise, 0.5) * 0.6, 0.0, 1.0);
   claspLp = easeInOutCubic(claspLp);
   from = mix(from, aAlt, uClaspFrom > 0.0 ? claspLp : 0.0);
   to = mix(to, aAlt, uClaspTo > 0.0 ? claspLp : 0.0);
@@ -92,7 +95,7 @@ void main() {
   to.y += uLiftTo;
 
   // Волна: задержка точки = её случайность + пятно шума по месту старта
-  float spatial = snoise(from * 0.45) * 0.5 + 0.5;
+  float spatial = uProgress > 0.0 && uProgress < 1.0 ? snoise(from * 0.45) * 0.5 + 0.5 : aDelay;
   float delay = mix(aDelay, spatial, 0.65);
   float lp = clamp(uProgress * (1.0 + uSpread) - delay * uSpread, 0.0, 1.0);
   lp = easeInOutCubic(lp);
@@ -106,15 +109,19 @@ void main() {
 
   // В полёте точки закручивает curl-noise; на старте и финише — ноль
   float flight = max(max(sin(lp * 3.14159265), sin(claspLp * 3.14159265) * 0.7), sin(introLp * 3.14159265) * 1.2);
-  pos += curlNoise(pos * uSwirlScale + vec3(uTime * 0.12, 0.0, aDelay * 2.0)) * uSwirl * flight;
+  if (flight > 0.001 && uSwirl > 0.0) {
+    pos += curlNoise(pos * uSwirlScale + vec3(uTime * 0.12, 0.0, aDelay * 2.0)) * uSwirl * flight;
+  }
 
   // Удар расходится от центра волной
   float b = beat(uTime - length(pos) * uBeatWave) * max(uBeatAmount, claspLp * 0.9);
   pos *= 1.0 + uBeatScale * b;
 
-  // Дыхание: curl-noise, у каждой точки своя фаза
-  vec3 flow = curlNoise(pos * uNoiseScale + vec3(0.0, 0.0, uTime * uNoiseSpeed) + aRandom.x * 0.35);
-  pos += flow * uNoiseStrength * uNoiseAmount;
+  // Дыхание: мягкий шум (3 вызова вместо 18 у curl — для малой амплитуды разницы не видно)
+  if (uNoiseStrength * uNoiseAmount > 0.0) {
+    vec3 flow = snoiseVec3(pos * uNoiseScale + vec3(0.0, 0.0, uTime * uNoiseSpeed) + aRandom.x * 0.35);
+    pos += flow * uNoiseStrength * uNoiseAmount;
+  }
 
   // Одиночный дрейф: каждая точка сама по себе
   vec3 ph = aRandom.xyw * 6.2831853;

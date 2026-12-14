@@ -172,8 +172,8 @@ export const config = {
   },
 
   render: {
-    /** ТЗ: pixel ratio не выше 1,75 */
-    maxPixelRatio: 1.75,
+    /** ТЗ: pixel ratio не выше 1,75; снижено до 1,5 — заметно легче для видеокарты, разницы на глаз почти нет */
+    maxPixelRatio: 1.5,
   },
 };
 

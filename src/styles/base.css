@@ -119,8 +119,7 @@ em, .accent {
   text-decoration: none;
   white-space: nowrap;
   border: 1px solid rgb(244 239 234 / 0.22);
-  background: rgb(11 10 13 / 0.4);
-  backdrop-filter: blur(8px);
+  background: rgb(11 10 13 / 0.62); /* без backdrop-filter: размытие поверх живой сцены пересчитывается каждый кадр */
   transition: background-color 0.4s var(--ease-out-quart), border-color 0.4s var(--ease-out-quart), color 0.4s var(--ease-out-quart);
 }
 .btn:hover { border-color: rgb(244 239 234 / 0.55); }
@@ -132,10 +131,10 @@ em, .accent {
 .btn:focus-visible { border-radius: 999px; }
 
 .glass {
-  background: var(--c-surface);
+  /* «стекло» без размытия: размытие фона поверх анимации — самое дорогое на странице;
+     плотный полупрозрачный фон даёт тот же вид и читаемость */
+  background: rgb(20 18 24 / 0.86);
   border: 1px solid rgb(244 239 234 / 0.08);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
   border-radius: 1.25rem;
 }
 

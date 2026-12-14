@@ -246,8 +246,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid var(--c-accent);
-  background: rgb(11 10 13 / 0.55);
-  backdrop-filter: blur(6px);
+  background: rgb(11 10 13 / 0.72);
   color: var(--c-accent);
   font: 500 1.05rem/1.25 var(--f-sans);
   padding: 1.5rem;
@@ -317,8 +316,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   padding: 0 0.95rem 0 0.75rem;
   border-radius: 999px;
   border: 1px solid rgb(244 239 234 / 0.22);
-  background: rgb(11 10 13 / 0.5);
-  backdrop-filter: blur(8px);
+  background: rgb(11 10 13 / 0.7);
   color: var(--c-cream);
   cursor: pointer;
   transition: border-color 0.3s, color 0.3s;
