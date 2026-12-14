@@ -13,6 +13,7 @@ export function initDebug(scene: Scene, particles: Particles, goTo: (screen: num
   gui.add(scene.stats, 'gpu').name('видеокарта').disable();
   gui.add(scene.stats, 'quality').name('качество').listen().disable();
   gui.add(scene.stats, 'dpr').name('чёткость').listen().disable();
+  gui.add(scene.stats, 'hz').name('частота экрана, Гц').listen().disable();
   const st = particles.state;
   gui.add(st, 'p').name('скролл, экраны').listen().disable();
   gui.add(st, 'progress').name('прогресс перехода').listen().disable();

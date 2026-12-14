@@ -26,7 +26,7 @@ export class Scene {
   readonly bloom: UnrealBloomPass;
   readonly post: ShaderPass;
   /** Для панели D: кадры, видеокарта, которую реально использует браузер, текущее качество */
-  readonly stats = { fps: 0, gpu: '—', quality: 'высокое', dpr: 1 };
+  readonly stats = { fps: 0, gpu: '—', quality: 'высокое', dpr: 1, hz: 0 };
   /** Браузер рисует без видеокарты (программно) — сразу облегчённый режим */
   softwareGpu = false;
   /** Вызывается, когда даже облегчённый режим не тянет — main уменьшает число точек */
@@ -224,12 +224,40 @@ export class Scene {
     this.resize();
   }
 
-  private lastFrame = 0;
+  /**
+   * Ровный темп кадров. На экранах выше ~100 Гц рисуем каждое 2-е обновление (144 Гц → 72 к/с),
+   * выше ~200 Гц — каждое 3-е: работы меньше, а шаг между кадрами всегда одинаковый.
+   * На 60–75 Гц рисуем каждое обновление. (Ограничение «по времени» давало рваный темп:
+   * на 75 Гц — около 37 к/с, на 144 Гц — то 2, то 3 обновления между кадрами.)
+   */
+  private frameSkip = 1;
+  private frameIndex = 0;
+  private rafSamples: number[] = [];
+  private lastRaf = 0;
+
+  private measuredAt = 0;
+
+  private measureRefresh(timestamp: number): void {
+    // окно могли перетащить на другой монитор (144 Гц ↔ 75 Гц) — перемеряем каждые 15 с
+    if (this.rafSamples.length >= 40) {
+      if (timestamp - this.measuredAt < 15000) return;
+      this.rafSamples = [];
+      this.lastRaf = 0;
+    }
+    if (this.lastRaf) this.rafSamples.push(timestamp - this.lastRaf);
+    this.lastRaf = timestamp;
+    if (this.rafSamples.length === 40) {
+      const sorted = [...this.rafSamples].sort((a, b) => a - b);
+      const hz = 1000 / sorted[20]; // медиана — устойчиво к редким задержкам
+      this.frameSkip = hz > 200 ? 3 : hz > 100 ? 2 : 1;
+      this.stats.hz = Math.round(hz);
+      this.measuredAt = timestamp;
+    }
+  }
 
   private tick = (timestamp: number): void => {
-    // не больше ~60 кадров: на мониторах 120–144 Гц иначе работы в 2–2,4 раза больше без видимой пользы
-    if (timestamp - this.lastFrame < 1000 / 61) return;
-    this.lastFrame = timestamp;
+    this.measureRefresh(timestamp);
+    if (this.frameIndex++ % this.frameSkip !== 0) return;
     this.timer.update(timestamp);
     const delta = Math.min(this.timer.getDelta(), 1 / 20);
     const time = this.timer.getElapsed();
