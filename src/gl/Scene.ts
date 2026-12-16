@@ -29,6 +29,8 @@ export class Scene {
   readonly stats = { fps: 0, gpu: '—', quality: 'высокое', dpr: 1, hz: 0 };
   /** Браузер рисует без видеокарты (программно) — сразу облегчённый режим */
   softwareGpu = false;
+  /** Автоупрощение при низком fps; выключается параметром ?quality=high */
+  adaptive = true;
   /** Вызывается, когда даже облегчённый режим не тянет — main уменьшает число точек */
   onLowPower: (() => void) | null = null;
   private lowPowerSent = false;
@@ -281,7 +283,7 @@ export class Scene {
       this.stats.fps = Math.round(this.fpsFrames / this.fpsAcc);
       this.fpsAcc = 0;
       this.fpsFrames = 0;
-      if (time > 3) this.adaptQuality();
+      if (time > 3 && this.adaptive) this.adaptQuality();
     }
   };
 }

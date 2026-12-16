@@ -48,6 +48,8 @@ function measureAnchors(): Partial<Record<ShapeName, Anchor>> {
 const isMobile = () => window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
 // ?quality=low — принудительно облегчённый режим (например, для записи на слабом компьютере)
 const forceLow = new URLSearchParams(location.search).get('quality') === 'low';
+// ?quality=high — полное качество без автоупрощения (запись ролика, скриншоты)
+const forceHigh = new URLSearchParams(location.search).get('quality') === 'high';
 let lowPower = forceLow;
 const particleCount = () =>
   lowPower ? config.particles.countLow : isMobile() ? config.particles.countMobile : config.particles.countDesktop;
@@ -85,7 +87,8 @@ async function boot(): Promise<void> {
   const scene = new Scene(canvas);
   scene.reducedMotion = reduced;
   // браузер рисует без видеокарты (или попросили ?quality=low) — сразу облегчённый режим
-  if (scene.softwareGpu || forceLow) {
+  scene.adaptive = !forceHigh;
+  if ((scene.softwareGpu && !forceHigh) || forceLow) {
     lowPower = true;
     scene.setLight();
   }

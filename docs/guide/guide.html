@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пульс — гайд по созданию сайта</title>
+<style>
+@font-face { font-family: 'Manrope'; font-weight: 300; src: url(fonts/manrope-cyrillic-300-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Manrope'; font-weight: 300; src: url(fonts/manrope-latin-300-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: 'Manrope'; font-weight: 400; src: url(fonts/manrope-cyrillic-400-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Manrope'; font-weight: 400; src: url(fonts/manrope-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: 'Manrope'; font-weight: 500; src: url(fonts/manrope-cyrillic-500-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Manrope'; font-weight: 500; src: url(fonts/manrope-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: 'Manrope'; font-weight: 600; src: url(fonts/manrope-cyrillic-600-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Manrope'; font-weight: 600; src: url(fonts/manrope-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: 'Cormorant'; font-style: italic; src: url(fonts/cormorant-garamond-cyrillic-400-italic.woff2) format('woff2'); unicode-range: U+0400-045F; }
+@font-face { font-family: 'Cormorant'; font-style: italic; src: url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+
+/* Бумага: тёплый светлый фон, тёмный текст; тёмная обложка — как сцена сайта.
+   Акцент на светлом — тёмно-салатовый (читается), яркий салатовый — только на тёмном. */
+:root {
+  --paper: #f7f4ef; --ink: #1c1a20; --ink-2: #55505a; --line: #ddd6cd;
+  --night: #0b0a0d; --cream: #f4efea; --lime: #b8f26a; --green: #3e6a12; --green-bg: #eef5e3;
+  --warn: #8a3b12; --warn-bg: #fbeee5;
+  --sans: 'Manrope', sans-serif; --serif: 'Cormorant', Georgia, serif; --mono: 'Mono', monospace;
+}
+@page { size: A4; margin: 15mm 16mm 17mm; }
+@page :first { margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font: 400 10pt/1.55 var(--sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+h2 { font-size: 22pt; font-weight: 300; margin: 0 0 4mm; }
+h3 { font-size: 12.5pt; margin: 5mm 0 2mm; }
+p { margin: 0 0 2.6mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.2mm; }
+code { font: 8.6pt var(--mono); background: #ebe5dc; padding: 0.3mm 1.2mm; border-radius: 1mm; }
+.muted { color: var(--ink-2); }
+.small { font-size: 8.6pt; }
+
+/* Обложка */
+.cover { height: 297mm; width: 210mm; background: var(--night); color: var(--cream); padding: 22mm 18mm 18mm; display: flex; flex-direction: column; page-break-after: always; }
+.cover .logo { display: flex; align-items: center; gap: 3mm; font: 500 13pt var(--sans); letter-spacing: -0.03em; }
+.cover .dot { width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--lime); box-shadow: 0 0 3mm var(--lime); }
+.cover h1 { font-size: 34pt; font-weight: 300; margin: 16mm 0 5mm; color: var(--cream); }
+.cover h1 em { color: var(--cream); }
+.cover .lead { font-size: 12pt; color: #d9d3d0; max-width: 150mm; }
+.cover img { width: 100%; border-radius: 3mm; margin-top: auto; border: 0.3mm solid #2a272f; }
+.cover .meta { display: flex; justify-content: space-between; margin-top: 6mm; font: 8.5pt var(--mono); color: #bdb7c0; }
+
+/* Разделы */
+section { page-break-before: always; }
+section.flow { page-break-before: auto; }
+.eyebrow { font: 8.5pt var(--mono); color: var(--green); letter-spacing: 0.04em; margin-bottom: 2mm; display: flex; align-items: center; gap: 2mm; }
+.eyebrow::before { content: ""; width: 2mm; height: 2mm; border-radius: 50%; background: var(--green); }
+.stage-head { display: flex; align-items: baseline; gap: 4mm; margin-bottom: 3mm; }
+.stage-num { font: 300 30pt var(--sans); color: var(--green); letter-spacing: -0.03em; }
+
+/* Картинки */
+figure { margin: 3mm 0 4mm; break-inside: avoid; }
+figure img { width: 100%; display: block; border-radius: 2mm; border: 0.3mm solid #cfc7bc; }
+/* одиночные картинки — не выше 80 мм, чтобы блоки не переезжали на пустые страницы */
+section > figure img, .flow > figure img { width: auto; max-width: 100%; max-height: 80mm; margin: 0 auto; }
+section > figure figcaption { text-align: center; }
+section > figure.sm img { max-height: 58mm; }
+section > figure.xs img { max-height: 44mm; }
+figcaption { font-size: 8.3pt; color: var(--ink-2); margin-top: 1.5mm; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; break-inside: avoid; margin: 3mm 0 4mm; }
+.pair figure { margin: 0; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; break-inside: avoid; margin: 3mm 0 4mm; }
+.trio figure { margin: 0; }
+.tag { display: inline-block; font: 7.5pt var(--mono); padding: 0.4mm 1.6mm; border-radius: 1mm; margin-right: 1.5mm; vertical-align: 1px; }
+.tag.before { background: var(--warn-bg); color: var(--warn); }
+.tag.after { background: var(--green-bg); color: var(--green); }
+
+/* Блоки: промпт, логика, правки, урок */
+.box { border-radius: 2mm; padding: 3mm 4mm; margin: 2.6mm 0; break-inside: avoid; }
+.box .lbl { font: 8pt var(--mono); letter-spacing: 0.04em; margin-bottom: 1.6mm; display: block; }
+.prompt { background: var(--night); color: var(--cream); }
+.prompt .lbl { color: var(--lime); }
+.prompt pre { margin: 0; white-space: pre-wrap; font: 8.6pt/1.55 var(--mono); color: var(--cream); }
+.logic { background: #fff; border: 0.3mm solid var(--line); }
+.logic .lbl { color: var(--green); }
+.fix { background: var(--warn-bg); }
+.fix .lbl { color: var(--warn); }
+.lesson { background: var(--green-bg); }
+.lesson .lbl { color: var(--green); }
+.box ul { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; break-inside: avoid; }
+th { text-align: left; font: 7.8pt var(--mono); color: var(--ink-2); letter-spacing: 0.03em; border-bottom: 0.4mm solid var(--ink); padding: 1.5mm 2mm; }
+td { border-bottom: 0.3mm solid var(--line); padding: 1.6mm 2mm; vertical-align: top; }
+.toc td:first-child { font: 9pt var(--mono); color: var(--green); width: 12mm; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.check li { list-style: none; position: relative; padding-left: 5mm; }
+.check li::before { content: ""; position: absolute; left: 0; top: 1.4mm; width: 2.6mm; height: 2.6mm; border: 0.35mm solid var(--green); border-radius: 0.6mm; }
+.check { padding-left: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ ОБЛОЖКА ============ -->
+<div class="cover">
+  <div class="logo"><span class="dot"></span>пульс</div>
+  <h1>Как собрать сайт<br>с облаком частиц <em>вместе с ИИ-агентом</em></h1>
+  <p class="lead">Гайд по процессу создания концепт-сайта «Пульс»: 9 этапов, промпты для каждого, логика решений, замечания заказчика и что из них получилось, ошибки и как их не повторить.</p>
+  <img src="img/cur-hero.jpg" alt="">
+  <div class="meta"><span>Концепт для портфолио · Дизайн и моушн — Андрей Хол</span><span>Декабрь 2026</span></div>
+</div>
+
+<!-- ============ СОДЕРЖАНИЕ ============ -->
+<section style="page-break-before: auto">
+  <div class="eyebrow">Содержание</div>
+  <h2>Что внутри</h2>
+  <table class="toc">
+    <tr><td>01</td><td><b>Что получилось.</b> Идея, стек, семь экранов, на что смотреть</td></tr>
+    <tr><td>02</td><td><b>Как устроена работа с агентом.</b> Правила, которые держат процесс</td></tr>
+    <tr><td>03</td><td><b>Подготовка.</b> ТЗ, ассеты, стартовый промпт</td></tr>
+    <tr><td>04</td><td><b>Этапы 1–2.</b> Каркас и сердце из частиц</td></tr>
+    <tr><td>05</td><td><b>Этап 3.</b> Морфинг облака по прокрутке</td></tr>
+    <tr><td>06</td><td><b>Этап 4.</b> Вёрстка, тексты и большие правки по стилю</td></tr>
+    <tr><td>07</td><td><b>Этап 5.</b> Сценарий экрана 3, который мы убрали</td></tr>
+    <tr><td>08</td><td><b>Этап 6.</b> Калькулятор и созвездия</td></tr>
+    <tr><td>09</td><td><b>Экран 4.</b> Руки по референсу → сердце: три итерации</td></tr>
+    <tr><td>10</td><td><b>Этап 7.</b> Финал: волна, «Ты — точка», выход из пульса</td></tr>
+    <tr><td>11</td><td><b>Этап 8.</b> Прелоадер, индикатор прокрутки, звук</td></tr>
+    <tr><td>12</td><td><b>Этап 9.</b> Телефоны, уменьшение движения, производительность, деплой</td></tr>
+    <tr><td>13</td><td><b>После запуска.</b> Лаги на RTX, центровка сердца</td></tr>
+    <tr><td>14</td><td><b>Уроки.</b> Ошибки агента и как их избежать</td></tr>
+    <tr><td>15</td><td><b>Чек-лист, деплой и шаблоны промптов</b></td></tr>
+  </table>
+  <div class="box lesson"><span class="lbl">КАК ЧИТАТЬ ЭТОТ ГАЙД</span>
+    <p>У каждого этапа пять частей: <b>цель</b> → <b>промпт</b> (что писать агенту) → <b>логика</b> (как агент принимал решения) → <b>замечания и правки</b> (что пошло не так и как исправили) → <b>скриншоты</b> итоговой версии и, где это важно, ранних версий («было / стало»). Промпты можно брать как есть: в них уже учтены уроки, которые в первый раз пришлось получать правками.</p>
+  </div>
+</section>
+
+<!-- ============ 01. ЧТО ПОЛУЧИЛОСЬ ============ -->
+<section>
+  <div class="eyebrow">01 / Что получилось</div>
+  <h2>Каждая точка — человек</h2>
+  <p>«Пульс» — вымышленный сервис взаимопомощи: человек оставляет просьбу, ближайшие волонтёры откликаются в течение часа. Центральная метафора сайта — облако из 20 000 светящихся точек. При прокрутке оно перестраивается из формы в форму и бьётся в ритме сердца, 72 удара в минуту, двойной удар «ту-дум». В том же ритме пульсируют кнопки, точка статуса, логотип и даже звук.</p>
+  <table>
+    <tr><th>Экран</th><th>Форма облака</th><th>Что происходит</th></tr>
+    <tr><td>0 · Прелоадер</td><td>линия ЭКГ</td><td>линия рисуется, сжимается в точку, точка взрывается в сердце</td></tr>
+    <tr><td>1 · Hero</td><td>объёмное сердце</td><td>бьётся, покачивается, курсор раздвигает точки</td></tr>
+    <tr><td>2 · Проблема</td><td>хаос</td><td>сердце распадается, слова фразы зажигаются по прокрутке</td></tr>
+    <tr><td>3 · Как работает</td><td>карта города</td><td>точки складываются в улицы в перспективе</td></tr>
+    <tr><td>4 · Люди и цифры</td><td>руки → сердце</td><td>руки тянутся, касаются и сливаются в сердце, цифры докручиваются</td></tr>
+    <tr><td>5 · Твой вклад</td><td>созвездия</td><td>слайдер и навыки зажигают столько групп, сколько людей получат помощь</td></tr>
+    <tr><td>6 · Финал</td><td>кольцо</td><td>клик — волна, «Ты — точка № 48 001», в кольце загорается новая точка</td></tr>
+  </table>
+  <h3>Стек</h3>
+  <p><b>Vite + TypeScript</b> без фреймворка; <b>three.js</b> — частицы, шейдеры, свечение (UnrealBloomPass); <b>GSAP</b> — ScrollTrigger и SplitText; <b>Lenis</b> — плавная прокрутка; <b>lil-gui</b> — панель параметров (клавиша D); <b>Lucide</b> — иконки; <b>Web Audio</b> — синтезированное сердцебиение. Шрифты Manrope, Cormorant Garamond Italic, JetBrains Mono — локально, с кириллицей.</p>
+  <div class="trio">
+    <figure><img src="img/cur-preloader.jpg"><figcaption>Прелоадер: линия ЭКГ</figcaption></figure>
+    <figure><img src="img/cur-problem.jpg"><figcaption>Экран 2: хаос и фраза</figcaption></figure>
+    <figure><img src="img/cur-heart.jpg"><figcaption>Экран 4: руки слились в сердце</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ 02. ПРАВИЛА РАБОТЫ ============ -->
+<section>
+  <div class="eyebrow">02 / Как устроена работа с агентом</div>
+  <h2>Правила, которые держат процесс</h2>
+  <p>Сайт делался в диалоге с ИИ-агентом (Claude Code в облаке). Половина качества — не в коде, а в том, как устроена работа. Эти правила стоит дать агенту с самого начала, в файле инструкций (<code>CLAUDE.md</code> или <code>AGENTS.md</code>).</p>
+  <div class="cols">
+    <div>
+      <h3>Темп</h3>
+      <ul>
+        <li><b>Одна итерация — один этап.</b> Следующий этап начинается только после явного «ок». Молчание или «без предпочтения» — не «ок».</li>
+        <li><b>Сводка в конце этапа</b> — коротко: что сделано, что проверено, что не проверено, что нужно от человека.</li>
+        <li><b>Не больше трёх вопросов</b>, у каждого вариант по умолчанию. Вопросы — отдельной формой с кнопками: в конце длинного текста их пропускают (так было на этапе 3).</li>
+      </ul>
+      <h3>Память проекта</h3>
+      <ul>
+        <li>Состояние — в файлах <code>docs/agent/</code>: <code>state.md</code> (где остановились), <code>log.md</code> (что сделано и что сломалось), <code>decisions.md</code> (решения и отступления от ТЗ с причиной).</li>
+        <li>Так работу можно продолжить в новой сессии, на новой машине или с другой моделью: агент начинает с <code>state.md</code>.</li>
+        <li>Все отступления от ТЗ — записью в <code>decisions.md</code>. Например, «коралл → салатовый (правка заказчика)».</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Показ результата</h3>
+      <ul>
+        <li><b>Показывать там, где человек может открыть.</b> Сервер разработки в облаке человеку недоступен — результат публикуется как артефакт в окне чата и обновляется по той же ссылке после каждого этапа.</li>
+        <li><b>Скриншоты, а не видео.</b> Видео с облачного сервера дёрганое (там нет видеокарты) и съедает токены. Для проверки хватает 2–3 скриншотов.</li>
+      </ul>
+      <h3>Проверки на каждом этапе</h3>
+      <ul>
+        <li>сборка без ошибок (<code>npm run build</code>);</li>
+        <li>автопроверка: на сайте нет тёмного или тусклого текста — <b>внутри той же обёртки, что у окна чата</b>;</li>
+        <li>скриншоты десктопа и телефона;</li>
+        <li>перед публикацией — собранная версия, а не только сервер разработки.</li>
+      </ul>
+      <h3>Настройки</h3>
+      <ul><li>Все «крутилки» частиц — в <code>config.ts</code> и в панели по клавише D: размер, яркость, шум, удар, курсор, морфинг, свечение.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03. ПОДГОТОВКА ============ -->
+<section>
+  <div class="eyebrow">03 / Подготовка</div>
+  <h2>ТЗ до первой строки кода</h2>
+  <p>Проект начался с подробного ТЗ — файла <code>BRIEF.md</code>. Чем точнее ТЗ, тем меньше итераций правок. Что в нём должно быть:</p>
+  <table>
+    <tr><th>Раздел</th><th>Что написать</th></tr>
+    <tr><td>Идея и легенда</td><td>проблема, решение, слоган, тон, вымышленные цифры</td></tr>
+    <tr><td>Визуальный стиль</td><td>палитра с HEX и ролями, шрифты с начертаниями, свет и фактура, моушн-мотив (у нас — «ту-дум» 72 уд./мин)</td></tr>
+    <tr><td>Структура</td><td>таблица экранов: форма частиц, содержание, анимация и вау-момент</td></tr>
+    <tr><td>Тексты</td><td>готовый копирайт по экранам — агент берёт его дословно</td></tr>
+    <tr><td>Архитектура</td><td>стек, структура файлов, как устроена система частиц</td></tr>
+    <tr><td>Ассеты</td><td>маски форм, иконки, шрифты, звук — откуда взять и в каком формате</td></tr>
+    <tr><td>План этапов</td><td>9 этапов; самое важное — частицы и морфинг — раньше интерфейса</td></tr>
+  </table>
+  <div class="box lesson"><span class="lbl">ЧТО СТОИТ ДОБАВИТЬ В ТЗ СРАЗУ (МЫ ВЫЯСНИЛИ ЭТО ПРАВКАМИ)</span>
+    <ul>
+      <li><b>«На тёмном фоне — только светлый текст».</b> Включая кнопки: никакого тёмного текста на цветной кнопке.</li>
+      <li><b>Один акцентный цвет и где он используется</b> (у нас коралл заменили на салатовый уже после вёрстки).</li>
+      <li><b>Композиция:</b> все экраны на одной оси (верх — заголовок, середина — форма, низ — содержание). Иначе агент раскладывает каждый экран по-своему.</li>
+      <li><b>Прокрутка без «залипаний»:</b> анимации привязаны к въезду блока, а не к закреплению экрана.</li>
+      <li><b>Регистр подписей:</b> с заглавной первой буквы, без ВЕРХНЕГО РЕГИСТРА.</li>
+      <li><b>Сценарии пользователей:</b> куда ведёт каждая кнопка (у нас два маршрута — «хочу помочь» и «нужна помощь»).</li>
+    </ul>
+  </div>
+  <div class="box prompt"><span class="lbl">СТАРТОВЫЙ ПРОМПТ</span>
+<pre>Прочитай BRIEF.md — это ТЗ концепт-сайта «Пульс» для моего портфолио.
+Цель: одностраничный сайт с кинематографичным облаком частиц, которое при
+скролле перестраивается из формы в форму. Уровень качества — Awwwards SOTD.
+
+Стек: Vite + TypeScript, three.js, GSAP (ScrollTrigger, SplitText), Lenis. Без React.
+Работаем по этапам из раздела «План работы». Одна итерация = один этап,
+следующий — только после моего «ок». Состояние, журнал и решения веди в docs/agent/.
+
+Сейчас делай только этапы 1–2: каркас проекта и сердце из частиц
+(сердцебиение 72 уд./мин, отталкивание курсором, bloom, зерно).
+Все цвета, шрифты и тексты бери строго из BRIEF.md. На тёмном фоне — только светлый текст.
+Параметры частиц вынеси в config.ts и подключи lil-gui (клавиша D).
+Результат публикуй артефактом, чтобы я открыл его прямо в чате. В конце —
+короткая сводка и что мне проверить.</pre>
+  </div>
+</section>
+
+<!-- ============ 04. ЭТАПЫ 1–2 ============ -->
+<section>
+  <div class="eyebrow">04 / Этапы 1–2</div>
+  <div class="stage-head"><span class="stage-num">1–2</span><h2>Каркас и сердце из частиц</h2></div>
+  <p><b>Цель:</b> рабочий проект и одна живая форма, доведённая до идеала: сердце из 20 000 точек, которое бьётся и реагирует на курсор.</p>
+  <figure><img src="img/old-s2-heart.jpg"><figcaption>Первая версия сердца (этап 2): объёмная форма, двойной удар, свечение и зерно. Интерфейса ещё нет — сначала доводят частицы.</figcaption></figure>
+  <div class="box logic"><span class="lbl">ЛОГИКА АГЕНТА</span>
+    <ul>
+      <li><b>Каркас:</b> Vite + TS, токены цветов и шрифтов в <code>tokens.css</code>, шрифты через @fontsource (локальные WOFF2 с кириллицей), 7 экранов с атрибутами <code>data-screen</code> и <code>data-shape</code>.</li>
+      <li><b>Объёмное сердце, а не плоская маска.</b> ТЗ предлагало PNG-маску. Плоская картинка при повороте «сплющивается» — проверили на тестовой маске. Поэтому сердце построено формулой поверхности (сердце Таубина): точки на поверхности плюс немного внутри объёма. Маска при этом поддерживается: положишь PNG — подхватится.</li>
+      <li><b>Один ритм на весь сайт.</b> Формула «ту-дум» написана один раз и продублирована в шейдере: частицы, кнопки и звук бьются синхронно.</li>
+      <li><b>Курсор</b> раздвигает точки в экранных координатах (радиус одинаковый на любой глубине), край зоны рваный — у каждой точки свой радиус.</li>
+      <li><b>«Медленно вращается»</b> сделано как покачивание ±30°: в профиль сердце читается хуже.</li>
+    </ul>
+  </div>
+  <div class="box fix"><span class="lbl">ЗАМЕЧАНИЯ И ПРАВКИ</span>
+    <ul>
+      <li>Коралловые точки на пике удара перебивали облако → подобран баланс (6% акцентных точек).</li>
+      <li>Заказчик не мог открыть сайт: сервер разработки был в облаке → результат стали публиковать артефактом в окне чата. Правило «показывать там, где человек может открыть» стоит записать в инструкцию сразу.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 05. ЭТАП 3 ============ -->
+<section>
+  <div class="eyebrow">05 / Этап 3</div>
+  <div class="stage-head"><span class="stage-num">3</span><h2>Морфинг облака по прокрутке</h2></div>
+  <p><b>Цель:</b> облако перестраивается из формы в форму: сердце → хаос → город → руки → созвездия → кольцо, плавно в обе стороны и без рывков при быстрой прокрутке.</p>
+  <div class="box prompt"><span class="lbl">ПРОМПТ</span>
+<pre>Делаем этап 3 из BRIEF.md: все формы, Lenis + ScrollTrigger, волновой переход
+с curl-noise. Форма должна зависеть от позиции прокрутки, а не от времени — чтобы
+работало и вверх. Масок рук и карты пока нет — собери их кодом, PNG потом
+подхватятся сами. Покажи результат в окне чата и скриншоты всех форм.</pre>
+  </div>
+  <div class="pair">
+    <figure><img src="img/old-s3-city.jpg"><figcaption><span class="tag before">ЭТАП 3</span>Карта из точек на наклонной плоскости. Внизу — временные подписи экранов</figcaption></figure>
+    <figure><img src="img/old-s3-hands.jpg"><figcaption><span class="tag before">ЭТАП 3</span>Руки, нарисованные кодом: после правки «варежек» — пальцы и кисти ярче предплечий</figcaption></figure>
+  </div>
+  <div class="box logic"><span class="lbl">ЛОГИКА АГЕНТА</span>
+    <ul>
+      <li><b>Две формы в геометрии:</b> «из» и «в». Прокрутка даёт позицию в экранах (0 — hero, 5 — финал): целая часть выбирает пару форм, дробная — прогресс перелёта. На границе экрана пара меняется без скачка.</li>
+      <li><b>Волна:</b> у каждой точки своя задержка плюс пятно шума по месту старта — точки летят не разом, а волнами. В полёте их закручивает curl-noise; на старте и финише завихрение нулевое.</li>
+      <li><b>Характер формы:</b> у каждой своя яркость, сила удара, шум и дрейф. У хаоса удара нет — «общего ритма нет», точки дрейфуют поодиночке.</li>
+      <li><b>Формы во весь экран</b> (хаос, город, созвездия) пересчитываются при изменении размера окна.</li>
+    </ul>
+  </div>
+  <div class="box fix"><span class="lbl">ЗАМЕЧАНИЯ И ПРАВКИ</span>
+    <ul>
+      <li>Руки выглядели как «варежки» с толстыми предплечьями → кисти и пальцы ярче (яркость маски = плотность точек), предплечья тоньше.</li>
+      <li>На телефоне карта занимала только низ экрана → для вертикального экрана меньше наклон и глубина.</li>
+      <li>Заказчик пропустил вопросы в конце длинной сводки → вопросы стали задавать отдельной формой с кнопками.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 06. ЭТАП 4 ============ -->
+<section>
+  <div class="eyebrow">06 / Этап 4</div>
+  <div class="stage-head"><span class="stage-num">4</span><h2>Вёрстка, тексты — и большие правки по стилю</h2></div>
+  <p><b>Цель:</b> все тексты из ТЗ на своих экранах; заголовки появляются по строкам из-под маски, курсив — на 0,15 с позже с размытием; цифры докручиваются; интерфейс бьётся в ритме частиц.</p>
+  <div class="pair">
+    <figure><img src="img/old-s4-hero.jpg"><figcaption><span class="tag before">БЫЛО</span>Текст слева, сердце справа, коралловая кнопка с тёмным текстом</figcaption></figure>
+    <figure><img src="img/cur-hero.jpg"><figcaption><span class="tag after">СТАЛО</span>Одна ось: заголовок, сердце, кнопки; салатовый акцент, только светлый текст</figcaption></figure>
+  </div>
+  <div class="box fix"><span class="lbl">ЗАМЕЧАНИЯ ЗАКАЗЧИКА → РЕШЕНИЕ</span>
+    <ul>
+      <li><b>«Никакого чёрного текста по тёмному».</b> Кнопки стали контурными со светлым текстом; вторичный серый поднят до светлого; незажжённые слова фразы — светло-серые вместо полупрозрачных.</li>
+      <li><b>«Красный убираем, интерактив — салатовый».</b> Акцент заменён везде: кнопки, чипы, слайдер, точки в облаке, фавиконка, палитра в ТЗ.</li>
+      <li><b>«Плохая иерархия: что-то слева, что-то по центру».</b> Единая схема всех экранов: верх — подпись раздела и заголовок, середина — сцена с формой, низ — содержание. Форма ставится в центр сцены <i>по вёрстке</i>, а не по ручному сдвигу.</li>
+      <li><b>«Сердце сверху, текст под сердцем».</b> Сердце встало между заголовком и кнопками и ограничено высотой своей зоны.</li>
+      <li><b>«Блоки разной ширины, много дыр».</b> Карточки шагов — одинаковые колонки с иконками; в пустые места — черновые тексты на согласование (подписи «14 городов», «Бесплатно», координаты на карте, факты под фразой).</li>
+      <li><b>«Навигация по блокам; без задержки на экране 02; подписи с заглавной».</b> Ссылки на все разделы с подсветкой текущего; экран 02 обычной высоты; «02 / Проблема» вместо «02 / ПРОБЛЕМА».</li>
+    </ul>
+  </div>
+  <div class="pair">
+    <figure><img src="img/old-s4-people.jpg"><figcaption><span class="tag before">БЫЛО</span>Цифры и истории налезают на руки</figcaption></figure>
+    <figure><img src="img/cur-how.jpg"><figcaption><span class="tag after">СТАЛО</span>Экран 3: заголовок, карта, три одинаковые карточки, подписи по углам карты</figcaption></figure>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="box lesson"><span class="lbl">УРОК ЭТАПА 4: «ЧЁРНЫЙ ТЕКСТ, КОТОРЫЙ АГЕНТ НЕ ВИДЕЛ»</span>
+    <p>После правки агент дважды сообщил «тёмного текста нет», а заказчик видел чёрные заголовки. Причина: окно артефакта в чате оборачивает страницу своим шаблоном с <code>body { color: #000 }</code>. Цвет был задан на <code>html</code>, и всё, что наследует цвет, становилось чёрным. Проверки шли на сервере разработки, без этой обёртки.</p>
+    <p><b>Решение:</b> цвет и тема заданы прямо на <code>body</code>; появилась автопроверка <code>npm run check:text</code>, которая обходит все тексты <i>внутри такой же обёртки</i> (на старой версии она находит 33 тёмных текста, на новой — 0). <b>Правило:</b> проверять там, где смотрит человек.</p>
+  </div>
+  <figure class="sm"><img src="img/old-black-text.jpg"><figcaption><span class="tag before">ОШИБКА</span>Так выглядела страница в окне чата: заголовок «Помощь ближе, чем кажется» — чёрный на тёмном. В браузере разработчика он был светлым.</figcaption></figure>
+  <div class="box prompt"><span class="lbl">ПРОМПТ ДЛЯ ЭТАПА 4 (С УЧЁТОМ УРОКОВ)</span>
+<pre>Делаем этап 4: вёрстка всех экранов и тексты дословно из BRIEF.md.
+Композиция: все экраны на одной центральной оси — сверху подпись раздела
+и заголовок, в середине сцена с формой из частиц, снизу содержание.
+Форму ставь в центр сцены по вёрстке. На тёмном фоне только светлый текст,
+включая кнопки. Акцент — один цвет, только для интерактива.
+Подписи — с заглавной первой буквы. Повторяющиеся блоки — одинаковой ширины.
+Проверь тексты внутри обёртки окна артефакта и пришли скриншоты всех экранов
+на десктопе и телефоне.</pre>
+  </div>
+</section>
+
+<!-- ============ 07. ЭТАП 5 ============ -->
+<section>
+  <div class="eyebrow">07 / Этап 5</div>
+  <div class="stage-head"><span class="stage-num">5</span><h2>Сценарий экрана 3, который мы убрали</h2></div>
+  <p><b>Цель по ТЗ:</b> на карте вспыхивает точка-просьба, от ближайших волонтёров к ней тянутся светящиеся нити, шаги активируются синхронно с прокруткой.</p>
+  <figure><img src="img/old-s5-threads.jpg"><figcaption><span class="tag before">УБРАНО</span>Точка-просьба с кольцами, девять нитей-дуг от волонтёров, полоска прогресса у активного шага. Экран был закреплён на время сценария.</figcaption></figure>
+  <div class="box logic"><span class="lbl">ЛОГИКА АГЕНТА</span>
+    <ul>
+      <li>Просьба — точка улицы у центра сцены; волонтёры — по одному в каждом секторе вокруг, чтобы нити шли с разных сторон; нити — дуги над картой с бегущим импульсом; ближайший волонтёр «едет» по своей нити на встречу.</li>
+      <li>Экран закреплён (sticky) на 2,8 высоты экрана, прогресс сценария — от прокрутки.</li>
+    </ul>
+  </div>
+  <div class="box fix"><span class="lbl">ЗАМЕЧАНИЕ ЗАКАЗЧИКА</span>
+    <p>«Уберём эту странную механику с зелёной точкой, она максимально непонятно выглядит». Механика и закрепление удалены, экран 3 стал простым: заголовок, карта, три шага. Код остался в истории git.</p>
+  </div>
+  <div class="box lesson"><span class="lbl">УРОК</span>
+    <ul>
+      <li>Метафора должна читаться без объяснений. Абстрактные «нити» поверх абстрактной «карты» — две условности подряд, зритель не понимает, что видит.</li>
+      <li>Закрепление экрана ради анимации воспринимается как «залипание» — позже это же замечание прозвучало про экран 4.</li>
+      <li>Сложный вау-момент стоит сначала показать эскизом (1–2 скриншота), а не доводить до конца.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 08. ЭТАП 6 ============ -->
+<section>
+  <div class="eyebrow">08 / Этап 6</div>
+  <div class="stage-head"><span class="stage-num">6</span><h2>Калькулятор и созвездия</h2></div>
+  <p><b>Цель:</b> слайдер «часов в неделю» и чипы навыков пересчитывают, скольким людям ты поможешь за месяц, а на фоне зажигается столько же групп частиц.</p>
+  <figure><img src="img/cur-give.jpg"><figcaption>5 часов и 3 навыка → 17 человек: горят 17 салатовых групп-созвездий, выбранные навыки пульсируют в ритме сердца</figcaption></figure>
+  <div class="box prompt"><span class="lbl">ПРОМПТ</span>
+<pre>Делаем этап 6: слайдер и чипы считают результат по формуле из BRIEF
+(часы × 4 ÷ 1,5 × (1 + 0,1 × навыки), округление), слово склоняется.
+На фоне горит столько групп-созвездий, сколько людей получат помощь.
+Группы не должны прятаться за заголовком и панелью. Проверь формулу на
+нескольких комбинациях и пришли скриншот минимума и максимума.</pre>
+  </div>
+  <div class="box logic"><span class="lbl">ЛОГИКА АГЕНТА</span>
+    <ul>
+      <li>Максимум формулы — 43 человека (10 часов, 6 навыков), поэтому групп ровно 43: «каждая группа — один человек».</li>
+      <li>У каждой точки номер группы; шейдер подсвечивает первые N групп, подсветка плавно догоняет новое значение.</li>
+      <li>Первыми загораются группы по краям экрана — центр занят заголовком и панелью.</li>
+      <li>Проверка формулы: 2/1 → 6, 5/3 → 17, 10/6 → 43, 1/0 → 3; склонение «человек / человека».</li>
+    </ul>
+  </div>
+  <div class="box fix"><span class="lbl">ЗАМЕЧАНИЯ И ПРАВКИ</span>
+    <ul>
+      <li>«Слишком пусто, когда нет точечных элементов» → малозаметный волновой узор на фоне: тонкие волнистые линии в постобработке, гаснут под яркими частицами и плывут при прокрутке.</li>
+      <li>При 43 группах экран заливало свечением → яркость горящих групп снижена.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 09. ЭКРАН 4: РУКИ ============ -->
+<section>
+  <div class="eyebrow">09 / Экран 4</div>
+  <div class="stage-head"><span class="stage-num">4·</span><h2>Руки по референсу → сердце: три итерации</h2></div>
+  <p>Самый показательный экран: правильный результат получился с третьей попытки, и каждая попытка — урок.</p>
+  <h3>Итерация 1. Детальные руки из референса + рукопожатие</h3>
+  <p>Заказчик прислал чёрно-белый референс двух тянущихся рук: «руки должны быть детальнее, пальцы видны». Маска сделана из фото: обрезка, контраст, ослабление предплечий к краям кадра — точки уходят в кисти и пальцы. Рукопожатие пришлось нарисовать вручную, и оно включалось по таймеру в момент касания.</p>
+  <div class="pair">
+    <figure><img src="img/old-hands-reach.jpg"><figcaption><span class="tag before">ИТЕРАЦИЯ 1</span>Руки из референса: видны пальцы и кисти</figcaption></figure>
+    <figure><img src="img/old-handshake.jpg"><figcaption><span class="tag before">ИТЕРАЦИЯ 1</span>Рукопожатие — нарисованная маска, читается слабо</figcaption></figure>
+  </div>
+  <div class="box fix"><span class="lbl">ИТЕРАЦИЯ 2 → 3</span>
+    <ul>
+      <li><b>«Руки резко впрыгивают в рукопожатие. Пусть тянутся по мере прокрутки и сольются в сердечко, которое слабо пульсирует зелёным, без резких прыжков».</b> Таймер убран; руки сходятся и перетекают в сердце строго по прокрутке, назад — раскручиваются обратно. Точки отсортированы по x: левая рука → левая половина сердца.</li>
+      <li><b>«Задержка не нужна, руки должны двигаться уже при въезде блока, механика простоя некорректна».</b> Закрепление экрана убрано: руки тянутся, как только блок въезжает в кадр, касаются, когда заголовок у верха, а готовое сердце едет вверх вместе с блоком — цифры больше не проезжают по нему.</li>
+      <li>Сердце пересвечивалось на пике удара → размер «акцентных» точек только у акцентов, яркость сердца ниже.</li>
+    </ul>
+  </div>
+  <div class="pair">
+    <figure><img src="img/cur-hands.jpg"><figcaption><span class="tag after">СТАЛО</span>Блок въезжает — руки уже тянутся друг к другу</figcaption></figure>
+    <figure><img src="img/cur-heart.jpg"><figcaption><span class="tag after">СТАЛО</span>Руки слились в сердце над цифрами</figcaption></figure>
+  </div>
+  <div class="box lesson"><span class="lbl">УРОК</span><p>Всё, что связано с прокруткой, должно идти от прокрутки — без таймеров и без «залипаний». Таймер внутри скролл-истории воспринимается как рывок, закрепление — как поломка.</p></div>
+</section>
+
+<section class="flow">
+  <h3>Как получить свои маски (запросы для генерации)</h3>
+  <p class="muted small">Маска — чёрно-белая картинка: светлое превращается в точки, яркость задаёт глубину и плотность. Лицензия референса важна: стоковое фото для публичного портфолио лучше заменить сгенерированным.</p>
+  <div class="box prompt"><span class="lbl">ЗАПРОС: ГОРОД ИЗ ЗДАНИЙ-БЛОКОВ</span>
+<pre>Modern city skyline made only of clean geometric building blocks: glass skyscrapers
+and contemporary residential complexes. Three-quarter front view with gentle two-point
+perspective, all buildings standing on one ground line near the bottom edge. Rendered
+as thin crisp white outlines of building edges plus regular grids of small lit windows,
+on a pure black background (#000000). Closest buildings are bright white, farther
+buildings progressively dimmer gray, creating depth by brightness. Minimal technical
+illustration style, high contrast. No sky gradient, no fog, no glow, no reflections,
+no trees, no cars, no people, no text. Wide panoramic composition, aspect ratio 2:1.</pre>
+  </div>
+  <div class="box prompt"><span class="lbl">ЗАПРОС: ТЯНУЩИЕСЯ РУКИ</span>
+<pre>Two human hands reaching toward each other from left and right, index fingers almost
+touching in the center, side view, black and white studio photo, soft light from above,
+skin in white and light gray on a pure black background, all fingers clearly separated,
+ultra wide panoramic composition, aspect ratio 5:1, no text, high contrast, sharp focus.</pre>
+  </div>
+</section>
+
+<!-- ============ 10. ЭТАП 7 ============ -->
+<section>
+  <div class="eyebrow">10 / Этап 7</div>
+  <div class="stage-head"><span class="stage-num">7</span><h2>Финал: волна, «Ты — точка», выход из пульса</h2></div>
+  <p><b>Цель:</b> частицы стягиваются в кольцо вокруг кнопки; по клику салатовая волна заливает экран, затем «Ты — точка № 48 001. <em>Спасибо, что ты здесь.</em>», и в облаке загорается новая точка.</p>
+  <div class="pair">
+    <figure><img src="img/cur-final.jpg"><figcaption>Кольцо вокруг кнопки «Стать частью пульса»</figcaption></figure>
+    <figure><img src="img/cur-joined.jpg"><figcaption>После клика: новая точка «ты» в центре кольца, кнопки «Выйти из пульса» и «Наверх»</figcaption></figure>
+  </div>
+  <div class="box logic"><span class="lbl">ЛОГИКА АГЕНТА</span>
+    <ul>
+      <li>Волна — круг из центра кнопки, растущий до размеров экрана, затем растворяется; после неё — светлый текст на тёмном (никакого текста на салатовой заливке).</li>
+      <li>Новая точка — отдельный объект в центре кольца со своим «ту-дум»; по кольцу проходит волна света.</li>
+      <li>Счётчик волонтёров на экране 4 становится 48 001 — «нас стало на одного больше».</li>
+      <li>Никаких форм и данных: кнопка только проигрывает анимацию.</li>
+    </ul>
+  </div>
+  <div class="box fix"><span class="lbl">ЗАМЕЧАНИЯ И ПРАВКИ</span>
+    <ul>
+      <li>«Нужно не только присоединиться, но и выйти, вернув конечное меню» → кнопка «Выйти из пульса»: точка гаснет, вопрос и кнопка возвращаются, счётчик — 48 000.</li>
+      <li>Футер: «© Пульс, 2026 · Дизайн и моушн — Андрей Хол».</li>
+      <li>В окне чата пропали частицы: картинка маски рук приходила «с чужого адреса», и браузер запрещал читать её пиксели → маски встроены прямо в сборку, а сломанная форма больше не роняет всю сцену.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 11. ЭТАП 8 ============ -->
+<section>
+  <div class="eyebrow">11 / Этап 8</div>
+  <div class="stage-head"><span class="stage-num">8</span><h2>Прелоадер, индикатор прокрутки, звук</h2></div>
+  <figure><img src="img/cur-preloader.jpg"><figcaption>Прелоадер: линия ЭКГ рисуется слева направо, счётчик «Синхронизация пульса — N%». На 100% линия сжимается в точку на пике, точка вспыхивает и взрывается частицами в сердце hero.</figcaption></figure>
+  <div class="box logic"><span class="lbl">ЛОГИКА АГЕНТА</span>
+    <ul>
+      <li>Счётчик до 92% идёт по времени, остаток — по готовности сцены; прелоадер длится около 2,5 с, даже если всё загрузилось быстрее, — чтобы анимация отыграла.</li>
+      <li>«Взрыв»: все точки стартуют из места вспышки и разлетаются волной на свои места.</li>
+      <li>Индикатор справа — вертикальная ЭКГ с ударом на каждый экран, прорисовывается по прокрутке.</li>
+      <li>Звук сердцебиения синтезируется в браузере (Web Audio) по тем же часам, что частицы: без файла и без вопросов лицензии. По умолчанию выключен.</li>
+    </ul>
+  </div>
+  <div class="box fix"><span class="lbl">ЗАМЕЧАНИЯ И ПРАВКИ</span>
+    <ul>
+      <li>«Текст справа задевает сердце» → ручной перенос строк в подписях, на тесных экранах подписи скрываются.</li>
+      <li>«Какая логика у кнопок помощи?» — «Мне нужна помощь» вела в финал для волонтёров. Аудит логики: история и цифры согласованы, нарушен только путь просящего → кнопки просящего ведут на «Как это работает». Тестовые формы и данные решили не делать: форма, которая ничего не отправляет, выглядит сломанной, а поля с персональными данными — как их сбор.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 12. ЭТАП 9 ============ -->
+<section>
+  <div class="eyebrow">12 / Этап 9</div>
+  <div class="stage-head"><span class="stage-num">9</span><h2>Телефоны, уменьшение движения, производительность, деплой</h2></div>
+  <div class="trio">
+    <figure><img src="img/cur-m-hero.jpg"><figcaption>Hero на телефоне: кнопка звука в шапке</figcaption></figure>
+    <figure><img src="img/cur-m-how.jpg"><figcaption>Экран 3: карточки — иконка слева, текст справа</figcaption></figure>
+    <figure><img src="img/cur-m-give.jpg"><figcaption>Калькулятор помещается в один экран</figcaption></figure>
+  </div>
+  <div class="box logic"><span class="lbl">ЛОГИКА АГЕНТА</span>
+    <ul>
+      <li><b>Телефоны:</b> проверены 390 и 360 px и горизонтальная ориентация. Кнопка звука внизу закрывала текст → в шапку. Сцена растянута на «большую» высоту экрана, поэтому адресная строка не дёргает формы; палец при прокрутке не раздвигает частицы; маленькое сердце приглушается, чтобы не пересвечиваться.</li>
+      <li><b>Уменьшение движения</b> (настройка системы): формы стоят спокойно — без вихрей, дрейфа, удара, прокрутка без инерции, прелоадер и финал без анимации.</li>
+      <li><b>Производительность:</b> чёткость ограничена, сцена на паузе в фоновой вкладке, при низком fps чёткость снижается сама.</li>
+      <li><b>Превью ссылки:</b> картинка 1200×630 и мета-теги.</li>
+      <li><b>Деплой:</b> подготовлены GitHub Pages и инструкция; сайт выложен на Netlify.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 13. ПОСЛЕ ЗАПУСКА ============ -->
+<section>
+  <div class="eyebrow">13 / После запуска</div>
+  <h2>Лаги на RTX и центровка сердца</h2>
+  <h3>«Кошмарно лагает компьютер» — даже с RTX 4050</h3>
+  <p>Нашлись две группы причин: сайт тратил ресурсы впустую, а браузер рисовал не на той видеокарте.</p>
+  <table>
+    <tr><th>Причина</th><th>Решение</th></tr>
+    <tr><td>Шум в шейдере считался всегда: ~38 вызовов на каждую из 20 000 точек в каждом кадре, даже когда эффект умножался на ноль</td><td>Тяжёлый шум — только во время перелётов; «дыхание» облака в 6 раз дешевле</td></tr>
+    <tr><td>Размытие фона под стеклянными карточками и кнопками пересчитывалось каждый кадр поверх живой сцены</td><td>Без размытия, плотный полупрозрачный фон — на вид почти то же</td></tr>
+    <tr><td>Свечение в полном разрешении</td><td>В половинном — в 4 раза меньше работы</td></tr>
+    <tr><td>Chrome рисовал на встроенной Intel, а не на RTX</td><td>Windows → Дисплей → Графика → Chrome → «Высокопроизводительный»; в панели D видно, на какой карте идёт отрисовка</td></tr>
+    <tr><td>Ограничение 60 кадров «по времени» давало рваный темп: 75 Гц → ~37 к/с, 144 Гц → то 2, то 3 обновления между кадрами</td><td>Темп — делитель частоты экрана: 144 Гц → каждое второе обновление (72 к/с), 75 Гц → каждое</td></tr>
+  </table>
+  <p>Плюс запасной режим: если браузер рисует без видеокарты или кадров меньше 30, сайт сам выключает свечение и уменьшает число точек. Параметры адреса: <code>?quality=low</code> — облегчённо, <code>?quality=high</code> — полное качество без автоупрощения (для записи ролика).</p>
+  <figure class="xs"><img src="img/cur-debug.jpg"><figcaption>Панель параметров (клавиша D): видеокарта, fps, качество, частота экрана и все настройки частиц — их можно крутить вживую и скопировать в config.ts</figcaption></figure>
+  <h3>«Сердце ближе к нижнему тексту, чем к верхнему»</h3>
+  <p>Проверено замером по пикселям, а не на глаз: 64 px сверху и 4 px снизу. Причина — забытый ручной сдвиг вниз со времён до центровки по вёрстке. После исправления — 32 и 38 px; остаток — тонкий кончик сердца и удар (+4% размера).</p>
+  <div class="box lesson"><span class="lbl">УРОК</span><p>Спорные визуальные вопросы — «ровно ли по центру», «темнее ли текст» — решаются замером: пиксели, контраст, кадры в секунду. Это быстрее и честнее, чем «вроде ровно».</p></div>
+</section>
+
+<!-- ============ 14. УРОКИ ============ -->
+<section>
+  <div class="eyebrow">14 / Уроки</div>
+  <h2>Ошибки агента и как их не повторить</h2>
+  <table>
+    <tr><th>Что случилось</th><th>Почему</th><th>Правило на будущее</th></tr>
+    <tr><td>Заказчик не мог открыть сайт</td><td>Сервер разработки был в облаке</td><td>Показывать результат там, где его можно открыть (артефакт в чате)</td></tr>
+    <tr><td>Вопросы остались без ответа</td><td>Стояли в конце длинной сводки</td><td>Вопросы — отдельной формой с кнопками, не больше трёх</td></tr>
+    <tr><td>Чёрный текст в окне чата</td><td>Обёртка артефакта перебивала цвет; проверка шла без неё</td><td>Проверять внутри той же обёртки; цвет задавать на body</td></tr>
+    <tr><td>Сцена не запускалась в окне чата</td><td>Картинка маски «чужая», браузер запрещал читать пиксели</td><td>Маски встраивать в сборку; одна сломанная форма не должна ронять всё</td></tr>
+    <tr><td>Непонятная механика на экране 3</td><td>Две условности подряд, доведено до конца без эскиза</td><td>Сложные вау-моменты сначала показывать эскизом</td></tr>
+    <tr><td>Рукопожатие «впрыгивает», экран «залипает»</td><td>Таймер и закрепление внутри скролл-истории</td><td>Всё, что связано с прокруткой, — от прокрутки, без залипаний</td></tr>
+    <tr><td>Видео съедали токены и дёргались</td><td>Облачный сервер без видеокарты</td><td>Для проверок — 2–3 скриншота</td></tr>
+    <tr><td>Лаги на мощном ноутбуке</td><td>Лишняя работа в шейдере и CSS; браузер на встроенной карте; неровный темп кадров</td><td>Дорогое — только когда видно; показывать видеокарту и fps в панели; темп по частоте экрана</td></tr>
+    <tr><td>Сердце смещено вниз</td><td>Забытый ручной сдвиг после перехода на центровку по вёрстке</td><td>При смене подхода убирать старые поправки; спорное — мерить</td></tr>
+  </table>
+</section>
+
+<!-- ============ 15. ЧЕК-ЛИСТ, ДЕПЛОЙ, ШАБЛОНЫ ============ -->
+<section>
+  <div class="eyebrow">15 / Чек-лист и деплой</div>
+  <h2>Перед публикацией</h2>
+  <div class="cols">
+    <ul class="check">
+      <li>Каждая форма узнаётся с первого взгляда</li>
+      <li>Морфинг плавный в обе стороны, без рывков</li>
+      <li>На тёмном фоне нет тёмного текста (<code>npm run check:text</code>)</li>
+      <li>Повторяющиеся блоки одинаковые, всё на одной оси</li>
+      <li>Телефон: формы не перекрывают текст, ничего не уезжает вбок</li>
+      <li>Уменьшение движения работает</li>
+    </ul>
+    <ul class="check">
+      <li>В панели D: видеокарта дискретная, fps близко к частоте экрана</li>
+      <li>Собранная версия проверена в обёртке артефакта</li>
+      <li>Кнопки ведут логично, форм и сбора данных нет</li>
+      <li>Пометка «концепт-проект», превью ссылки, фавиконка</li>
+      <li>Имя автора в футере</li>
+      <li>Сайт открывается в Chrome, Safari и на iPhone</li>
+    </ul>
+  </div>
+  <h3>Как обновить сайт на Netlify</h3>
+  <ol>
+    <li><code>npm run build</code> — появится папка <code>dist</code> (или возьми готовую сборку у агента).</li>
+    <li>app.netlify.com → сайт → <b>Deploys</b> → перетащи <b>распакованную</b> папку (внутри сразу <code>index.html</code>) в поле «Drag and drop your site output folder here».</li>
+    <li>Если сайт подключён к GitHub: команда сборки <code>npm run build</code>, папка <code>dist</code>, обновление — по изменениям в основной ветке.</li>
+  </ol>
+  <h3>Запись ролика</h3>
+  <p>С адреса на Netlify, во весь экран (F11), на мониторе 1920×1080; OBS — 1920×1080, 60 к/с; ноутбук на зарядке; в адресе <code>?quality=high</code>; перед записью проверить в панели D видеокарту и fps, затем спрятать панель (H).</p>
+</section>
+
+<section>
+  <div class="eyebrow">15 / Шаблоны промптов</div>
+  <h2>Промпты, которые можно брать как есть</h2>
+  <div class="box prompt"><span class="lbl">ОЧЕРЕДНОЙ ЭТАП</span>
+<pre>Делаем этап N из BRIEF.md. Перед началом прочитай docs/agent/state.md.
+Сделай только этот этап. В конце: опубликуй сайт в окне чата, пришли 2–3 скриншота
+(десктоп и телефон), проверь тексты в обёртке артефакта, обнови state/log/decisions
+и коротко напиши, что сделано, что не проверено и что нужно от меня.
+Вопросы — отдельной формой, не больше трёх, с вариантом по умолчанию.</pre>
+  </div>
+  <div class="box prompt"><span class="lbl">ПРАВКИ ПО ВИЗУАЛУ</span>
+<pre>Правки к экрану N (скриншот приложен): [что не так — по пунктам].
+Сначала коротко скажи, как понял каждую правку и как будешь исправлять,
+потом исправь. Спорное (центровка, контраст) — проверь замером, а не на глаз.
+Пришли «было / стало».</pre>
+  </div>
+  <div class="box prompt"><span class="lbl">ЭСКИЗ ВАУ-МОМЕНТА</span>
+<pre>Перед тем как делать анимацию [описание], покажи эскиз: 2 скриншота ключевых
+кадров и одну фразу — что зритель должен понять. Анимация — только от прокрутки,
+без закрепления экрана и таймеров. Делать полностью — после моего «ок».</pre>
+  </div>
+  <div class="box prompt"><span class="lbl">ПРОИЗВОДИТЕЛЬНОСТЬ</span>
+<pre>Сайт тормозит на [устройство, браузер, частота экрана]. Найди, что тратит ресурсы
+впустую: шейдеры, размытие фона, свечение, темп кадров. Замерь «до» и «после».
+Покажи в панели D видеокарту, fps и частоту экрана. Внешний вид не меняй.</pre>
+  </div>
+  <div class="box prompt"><span class="lbl">ПРОДОЛЖЕНИЕ В НОВОЙ СЕССИИ</span>
+<pre>Продолжи проект: прочитай docs/agent/state.md и последние записи log.md,
+покажи, где остановились и что открыто. Ничего не начинай заново.</pre>
+  </div>
+  <p class="muted small" style="margin-top:6mm">Гайд собран по истории проекта «Пульс»: журнал docs/agent/log.md, решения docs/agent/decisions.md (D1–D43) и история коммитов. Скриншоты ранних версий сняты со сборок из истории git.</p>
+</section>
+
+</body>
+</html>
