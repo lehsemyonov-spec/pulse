@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Пульс — выжимка гайда</title>
+<style>
+@font-face { font-family: 'Manrope'; font-weight: 300; src: url(fonts/manrope-cyrillic-300-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Manrope'; font-weight: 300; src: url(fonts/manrope-latin-300-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: 'Manrope'; font-weight: 400; src: url(fonts/manrope-cyrillic-400-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Manrope'; font-weight: 400; src: url(fonts/manrope-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: 'Manrope'; font-weight: 500; src: url(fonts/manrope-cyrillic-500-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Manrope'; font-weight: 500; src: url(fonts/manrope-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: 'Manrope'; font-weight: 600; src: url(fonts/manrope-cyrillic-600-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Manrope'; font-weight: 600; src: url(fonts/manrope-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: 'Cormorant'; font-style: italic; src: url(fonts/cormorant-garamond-cyrillic-400-italic.woff2) format('woff2'); unicode-range: U+0400-045F; }
+@font-face { font-family: 'Cormorant'; font-style: italic; src: url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+
+/* Бумага: тёплый светлый фон, тёмный текст; тёмная обложка — как сцена сайта.
+   Акцент на светлом — тёмно-салатовый (читается), яркий салатовый — только на тёмном. */
+:root {
+  --paper: #f7f4ef; --ink: #1c1a20; --ink-2: #55505a; --line: #ddd6cd;
+  --night: #0b0a0d; --cream: #f4efea; --lime: #b8f26a; --green: #3e6a12; --green-bg: #eef5e3;
+  --warn: #8a3b12; --warn-bg: #fbeee5;
+  --sans: 'Manrope', sans-serif; --serif: 'Cormorant', Georgia, serif; --mono: 'Mono', monospace;
+}
+@page { size: A4; margin: 15mm 16mm 17mm; }
+@page :first { margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font: 400 10pt/1.55 var(--sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+h2 { font-size: 22pt; font-weight: 300; margin: 0 0 4mm; }
+h3 { font-size: 12.5pt; margin: 5mm 0 2mm; }
+p { margin: 0 0 2.6mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.2mm; }
+code { font: 8.6pt var(--mono); background: #ebe5dc; padding: 0.3mm 1.2mm; border-radius: 1mm; }
+.muted { color: var(--ink-2); }
+.small { font-size: 8.6pt; }
+
+/* Обложка */
+.cover { height: 297mm; width: 210mm; background: var(--night); color: var(--cream); padding: 22mm 18mm 18mm; display: flex; flex-direction: column; page-break-after: always; }
+.cover .logo { display: flex; align-items: center; gap: 3mm; font: 500 13pt var(--sans); letter-spacing: -0.03em; }
+.cover .dot { width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--lime); box-shadow: 0 0 3mm var(--lime); }
+.cover h1 { font-size: 34pt; font-weight: 300; margin: 16mm 0 5mm; color: var(--cream); }
+.cover h1 em { color: var(--cream); }
+.cover .lead { font-size: 12pt; color: #d9d3d0; max-width: 150mm; }
+.cover img { width: 100%; border-radius: 3mm; margin-top: auto; border: 0.3mm solid #2a272f; }
+.cover .meta { display: flex; justify-content: space-between; margin-top: 6mm; font: 8.5pt var(--mono); color: #bdb7c0; }
+
+/* Разделы */
+section { page-break-before: always; }
+section.flow { page-break-before: auto; }
+.eyebrow { font: 8.5pt var(--mono); color: var(--green); letter-spacing: 0.04em; margin-bottom: 2mm; display: flex; align-items: center; gap: 2mm; }
+.eyebrow::before { content: ""; width: 2mm; height: 2mm; border-radius: 50%; background: var(--green); }
+.stage-head { display: flex; align-items: baseline; gap: 4mm; margin-bottom: 3mm; }
+.stage-num { font: 300 30pt var(--sans); color: var(--green); letter-spacing: -0.03em; }
+
+/* Картинки */
+figure { margin: 3mm 0 4mm; break-inside: avoid; }
+figure img { width: 100%; display: block; border-radius: 2mm; border: 0.3mm solid #cfc7bc; }
+/* одиночные картинки — не выше 80 мм, чтобы блоки не переезжали на пустые страницы */
+section > figure img, .flow > figure img { width: auto; max-width: 100%; max-height: 80mm; margin: 0 auto; }
+section > figure figcaption { text-align: center; }
+section > figure.sm img { max-height: 58mm; }
+section > figure.xs img { max-height: 44mm; }
+figcaption { font-size: 8.3pt; color: var(--ink-2); margin-top: 1.5mm; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; break-inside: avoid; margin: 3mm 0 4mm; }
+.pair figure { margin: 0; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; break-inside: avoid; margin: 3mm 0 4mm; }
+.trio figure { margin: 0; }
+.tag { display: inline-block; font: 7.5pt var(--mono); padding: 0.4mm 1.6mm; border-radius: 1mm; margin-right: 1.5mm; vertical-align: 1px; }
+.tag.before { background: var(--warn-bg); color: var(--warn); }
+.tag.after { background: var(--green-bg); color: var(--green); }
+
+/* Блоки: промпт, логика, правки, урок */
+.box { border-radius: 2mm; padding: 3mm 4mm; margin: 2.6mm 0; break-inside: avoid; }
+.box .lbl { font: 8pt var(--mono); letter-spacing: 0.04em; margin-bottom: 1.6mm; display: block; }
+.prompt { background: var(--night); color: var(--cream); }
+.prompt .lbl { color: var(--lime); }
+.prompt pre { margin: 0; white-space: pre-wrap; font: 8.6pt/1.55 var(--mono); color: var(--cream); }
+.logic { background: #fff; border: 0.3mm solid var(--line); }
+.logic .lbl { color: var(--green); }
+.fix { background: var(--warn-bg); }
+.fix .lbl { color: var(--warn); }
+.lesson { background: var(--green-bg); }
+.lesson .lbl { color: var(--green); }
+.box ul { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; break-inside: avoid; }
+th { text-align: left; font: 7.8pt var(--mono); color: var(--ink-2); letter-spacing: 0.03em; border-bottom: 0.4mm solid var(--ink); padding: 1.5mm 2mm; }
+td { border-bottom: 0.3mm solid var(--line); padding: 1.6mm 2mm; vertical-align: top; }
+.toc td:first-child { font: 9pt var(--mono); color: var(--green); width: 12mm; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.check li { list-style: none; position: relative; padding-left: 5mm; }
+.check li::before { content: ""; position: absolute; left: 0; top: 1.4mm; width: 2.6mm; height: 2.6mm; border: 0.35mm solid var(--green); border-radius: 0.6mm; }
+.check { padding-left: 0; }
+
+/* выжимка: компактнее */
+.band { background: var(--night); color: var(--cream); border-radius: 3mm; padding: 7mm 8mm; display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; align-items: center; margin-bottom: 4mm; }
+.band h1 { font-size: 21pt; font-weight: 300; color: var(--cream); margin: 2mm 0 2.5mm; }
+.band p { color: #d9d3d0; font-size: 9.2pt; margin: 0; }
+.band img { width: 100%; border-radius: 2mm; display: block; }
+.band .logo { display: flex; align-items: center; gap: 2mm; font: 500 10pt var(--sans); }
+.band .dot { width: 2mm; height: 2mm; border-radius: 50%; background: var(--lime); box-shadow: 0 0 2mm var(--lime); }
+h2 { font-size: 15pt; margin: 4mm 0 2.5mm; }
+.stages td:first-child { font: 9pt var(--mono); color: var(--green); white-space: nowrap; width: 9mm; }
+.stages td { font-size: 8.6pt; }
+.num li { margin-bottom: 1mm; }
+</style>
+<style>@page :first { margin: 15mm 16mm 17mm; }</style>
+</head><body>
+<div class="band">
+  <div>
+    <div class="logo"><span class="dot"></span>пульс</div>
+    <h1>Выжимка гайда: сайт <em>с облаком частиц</em> вместе с ИИ-агентом</h1>
+    <p>Концепт сервиса взаимопомощи: 20 000 светящихся точек, «каждая точка — человек». При прокрутке облако перестраивается сердце → хаос → город → руки → созвездия → кольцо и бьётся в ритме «ту-дум», 72 уд./мин. Стек: Vite + TypeScript, three.js, GSAP (ScrollTrigger, SplitText), Lenis, Web Audio.</p>
+  </div>
+  <img src="img/cur-hero.jpg" alt="">
+</div>
+
+<div class="cols">
+  <div>
+    <h2>7 правил работы с агентом</h2>
+    <ol class="num">
+      <li><b>Одна итерация — один этап.</b> Дальше — только после явного «ок».</li>
+      <li><b>Память в файлах</b> <code>docs/agent/</code>: state, log, decisions. Новая сессия начинает со state.md.</li>
+      <li><b>Вопросы — формой с кнопками</b>, до трёх, с вариантом по умолчанию.</li>
+      <li><b>Показывать там, где человек может открыть</b> — артефакт в чате.</li>
+      <li><b>Скриншоты, а не видео:</b> видео без видеокарты дёргается и ест токены.</li>
+      <li><b>Проверять, где смотрит человек:</b> текст — внутри обёртки окна чата, перед публикацией — собранную версию.</li>
+      <li><b>Спорное — мерить:</b> центровку, контраст, fps — цифрами, не на глаз.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Что дописать в ТЗ сразу</h2>
+    <ul>
+      <li>На тёмном фоне — только светлый текст, включая кнопки.</li>
+      <li>Один акцентный цвет и где он живёт (у нас коралл → салатовый).</li>
+      <li>Все экраны на одной оси: заголовок — форма — содержание.</li>
+      <li>Прокрутка без «залипаний»: анимации от въезда блока.</li>
+      <li>Подписи с заглавной первой буквы, без капса.</li>
+      <li>Куда ведёт каждая кнопка (у нас два маршрута).</li>
+      <li>Форм и сбора данных нет — только анимация.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="pair">
+  <figure><img src="img/old-s4-hero.jpg"><figcaption><span class="tag before">БЫЛО</span>Текст слева, коралловая кнопка с тёмным текстом</figcaption></figure>
+  <figure><img src="img/cur-hero.jpg"><figcaption><span class="tag after">СТАЛО</span>Одна ось, салатовый акцент, только светлый текст</figcaption></figure>
+</div>
+<h2 style="page-break-before: always; margin-top: 0">Этапы: что сделать и что важно</h2>
+<table class="stages">
+  <tr><th>#</th><th>Что сделать</th><th>Ключевое решение</th><th>Правка / урок</th></tr>
+  <tr><td>1–2</td><td>Каркас, сердце из частиц, удар 72 уд./мин, курсор, свечение</td><td>Объёмное сердце формулой: плоская маска сплющивается при повороте. Один ритм для частиц, кнопок и звука</td><td>Результат — артефактом в чате, сервер в облаке человеку недоступен</td></tr>
+  <tr><td>3</td><td>Морфинг шести форм по прокрутке</td><td>Две формы «из / в», прогресс — от позиции прокрутки; точки летят волной, вихри только в полёте</td><td>Руки-«варежки» → кисти ярче предплечий</td></tr>
+  <tr><td>4</td><td>Вёрстка, тексты, появление по строкам, счётчики</td><td>Форма ставится в центр «сцены» по вёрстке</td><td>Светлый текст, салатовый акцент, одна ось, навигация, без залипания</td></tr>
+  <tr><td>5</td><td>Сценарий экрана 3: точка-просьба и нити</td><td>—</td><td><b>Убрано:</b> «непонятно». Сначала эскиз, потом вау-момент</td></tr>
+  <tr><td>6</td><td>Калькулятор зажигает созвездия</td><td>43 группы = максимум формулы; горят столько, сколько людей</td><td>Волновой узор на пустой фон</td></tr>
+  <tr><td>4·</td><td>Руки по референсу → сердце</td><td>Маска из фото; всё от прокрутки, сердце едет с блоком</td><td>Таймер «впрыгивает», закрепление «залипает» — оба убраны</td></tr>
+  <tr><td>7</td><td>Финал: кольцо, волна, «Ты — точка № 48 001»</td><td>Новая точка в кольце, счётчик 48 001; кнопка «Выйти из пульса»</td><td>Маски встраивать в сборку — иначе в чате сцена не стартует</td></tr>
+  <tr><td>8</td><td>Прелоадер ЭКГ, индикатор прокрутки, звук</td><td>Звук синтезируется Web Audio по часам частиц</td><td>Кнопки просящего ведут на «Как это работает»</td></tr>
+  <tr><td>9</td><td>Телефоны, уменьшение движения, производительность, деплой</td><td>Сцена 100lvh; автоупрощение при низком fps</td><td>Кнопка звука в шапке телефона</td></tr>
+  <tr><td>+</td><td>После запуска: лаги и центровка</td><td>Шум только в полёте, без размытия фона, свечение вполовину, темп по частоте экрана</td><td>Chrome рисовал на Intel → «Высокопроизводительный» в Windows</td></tr>
+</table>
+
+<div class="trio">
+  <figure><img src="img/old-handshake.jpg"><figcaption><span class="tag before">БЫЛО</span>Рукопожатие по таймеру — «впрыгивает»</figcaption></figure>
+  <figure><img src="img/cur-hands.jpg"><figcaption><span class="tag after">СТАЛО</span>Руки тянутся при въезде блока</figcaption></figure>
+  <figure><img src="img/cur-heart.jpg"><figcaption><span class="tag after">СТАЛО</span>…и сливаются в сердце</figcaption></figure>
+</div>
+
+<div class="box prompt"><span class="lbl">СТАРТОВЫЙ ПРОМПТ</span>
+<pre>Прочитай BRIEF.md — ТЗ концепт-сайта «Пульс». Стек: Vite + TypeScript, three.js, GSAP
+(ScrollTrigger, SplitText), Lenis. Без React. Работаем по этапам: одна итерация = один этап,
+следующий — после моего «ок». Состояние и решения веди в docs/agent/.
+Сейчас этапы 1–2: каркас и сердце из частиц (удар 72 уд./мин, курсор, bloom, зерно).
+Цвета, шрифты, тексты — строго из BRIEF. На тёмном фоне только светлый текст.
+Параметры — в config.ts и панель по клавише D. Результат — артефактом в чате, в конце
+короткая сводка и что мне проверить.</pre>
+</div>
+<div class="box prompt"><span class="lbl">ОЧЕРЕДНОЙ ЭТАП</span>
+<pre>Делаем этап N. Прочитай docs/agent/state.md. Сделай только этот этап, опубликуй в чате,
+пришли 2–3 скриншота (десктоп и телефон), проверь тексты в обёртке артефакта, обнови
+state/log/decisions. Вопросы — формой, до трёх, с вариантом по умолчанию.</pre>
+</div>
+<div class="box prompt"><span class="lbl">ПРАВКИ</span>
+<pre>Правки к экрану N (скриншот приложен): [по пунктам]. Сначала скажи, как понял каждую
+и как исправишь, потом исправь. Спорное — замерь. Пришли «было / стало».</pre>
+</div>
+
+<div class="cols">
+  <div>
+    <h2>Чек-лист перед публикацией</h2>
+    <ul class="check">
+      <li>Формы узнаются, морфинг плавный в обе стороны</li>
+      <li>Нет тёмного текста (<code>npm run check:text</code>)</li>
+      <li>Телефон: ничего не перекрыто и не уезжает</li>
+      <li>Уменьшение движения работает</li>
+      <li>Панель D: дискретная видеокарта, fps ≈ частоте экрана</li>
+      <li>Пометка «концепт», имя в футере, превью ссылки</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Обновить на Netlify</h2>
+    <ol>
+      <li><code>npm run build</code> → папка <code>dist</code>.</li>
+      <li>Netlify → сайт → <b>Deploys</b> → перетащить распакованную папку (внутри сразу <code>index.html</code>).</li>
+      <li>Запись ролика: Netlify, F11, монитор 1920×1080, <code>?quality=high</code>, OBS 60 к/с.</li>
+    </ol>
+    <p class="muted small">Полная версия с логикой каждого этапа — docs/pulse-guide.pdf.</p>
+  </div>
+</div>
+</body></html>
